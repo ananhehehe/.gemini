@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="閉上雙眼，默想您的問題。按住神聖的水晶球以注入您的念力，揭示今日在工作、學業、愛情與金錢方面的命運啟示。">
+  <title>✨ 命運之鏡 | 魔法水晶球占卜 ✨</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,500;0,700;1,300&family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 背景星空 Canvas -->
+  <canvas id="starfield"></canvas>
+
+  <div class="container">
+    <!-- 頂部標題與介紹 -->
+    <header class="header">
+      <h1 class="title">✨ 命運之鏡 ✨</h1>
+      <p class="subtitle">Mirror of Destiny • Interactive Divination</p>
+      <div class="intro-box">
+        <p>閉上雙眼，靜心調整呼吸，默想你心中想問的問題或今天的運勢。</p>
+        <p class="instruction">【 點擊並按住水晶球不放，為其注入你的靈魂魔力 】</p>
+      </div>
+    </header>
+
+    <!-- 主要互動區 -->
+    <main class="main-content">
+      <!-- 占卜球互動容器 -->
+      <div class="divination-container" id="divination-stage">
+        <div class="crystal-ball-wrapper">
+          <!-- 魔法陣裝飾環 (CSS) -->
+          <div class="magic-circle outer"></div>
+          <div class="magic-circle inner"></div>
+          
+          <!-- 水晶球 Canvas -->
+          <canvas id="crystal-ball" width="280" height="280"></canvas>
+          
+          <!-- 水晶球底座 -->
+          <div class="ball-pedestal"></div>
+        </div>
+
+        <!-- 能量充能提示 -->
+        <div class="charge-indicator">
+          <div class="charge-bar-container">
+            <div class="charge-bar" id="charge-bar"></div>
+          </div>
+          <div class="charge-status" id="charge-status">等待魔力注入...</div>
+        </div>
+      </div>
+
+      <!-- 占卜結果顯示區 (預設隱藏) -->
+      <div class="result-container" id="result-stage">
+        <!-- 頂部運勢類型 -->
+        <div class="result-header">
+          <div class="result-emoji" id="result-emoji">🔮</div>
+          <h2 class="result-title" id="result-title">運勢載入中</h2>
+          <p class="result-summary" id="result-summary">正在解讀命運之書...</p>
+        </div>
+
+        <!-- 四大運勢維度分析 -->
+        <div class="result-grid">
+          <!-- 工作 -->
+          <div class="fortune-card" style="--card-index: 1;">
+            <div class="card-icon">💼</div>
+            <div class="card-title">事業工作</div>
+            <p class="card-content" id="fortune-work">-</p>
+          </div>
+          <!-- 學業 -->
+          <div class="fortune-card" style="--card-index: 2;">
+            <div class="card-icon">🎓</div>
+            <div class="card-title">學業智慧</div>
+            <p class="card-content" id="fortune-academy">-</p>
+          </div>
+          <!-- 愛情 -->
+          <div class="fortune-card" style="--card-index: 3;">
+            <div class="card-icon">💖</div>
+            <div class="card-title">愛情人際</div>
+            <p class="card-content" id="fortune-love">-</p>
+          </div>
+          <!-- 金錢 -->
+          <div class="fortune-card" style="--card-index: 4;">
+            <div class="card-icon">💰</div>
+            <div class="card-title">金錢財富</div>
+            <p class="card-content" id="fortune-money">-</p>
+          </div>
+        </div>
+
+        <!-- 鼓勵結語 -->
+        <div class="result-footer">
+          <p class="closing-remark" id="result-closing">-</p>
+          <button id="retry-btn" class="btn-retry">
+            <span>再占卜一次</span>
+            <svg class="retry-icon" viewBox="0 0 24 24" width="18" height="18">
+              <path fill="currentColor" d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 頁尾宣告 -->
+    <footer class="footer">
+      <p>© 2026 命運之鏡 占卜殿堂 • 純屬娛樂請勿過度迷信</p>
+    </footer>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
